@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+*.log
+db.sqlite3
+media/
+
+# Environment
+venv/
+lotto_env/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+__pycache__/
+
+# System
+.DS_Store

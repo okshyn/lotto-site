@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>내 로또 티켓 목록</title>
+
+    <style>
+        body{
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        table{
+            width: 100%;
+        }
+
+        th, td{
+            padding: 12px;
+            text-align: center;
+        }
+
+        th{
+            background: black;
+            color: white;
+        }
+
+        tr:nth-child(even){
+            background: #f2f2f2;
+        }
+
+        .badge{
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: white;
+        }
+
+        .badge-success{
+            background: #28a745;
+        }
+
+        .badge-secondary{
+            background: #6c757d;
+        }
+
+        .btn{
+            display: inline-block;
+            padding: 8px 14px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .btn:hover{
+            opacity: 0.85;
+        }
+
+        .text-muted{
+            color: #666;
+        }
+    </style>
+
+</head>
+
+<body>
+<div class="container">
+
+    <h1>내 로또 티켓 목록</h1>
+
+    {% if tickets %}
+        <table>
+            <tr>
+                <th>회차</th>
+                <th>구매일시</th>
+                <th>구매 방식</th>
+                <th>번호</th>
+                <th>추첨 상태</th>
+                <th>당첨 결과</th>
+            </tr>
+
+            {% for t in tickets %}
+            <tr>
+                <td>{{ t.lotto_round.round_no }}회</td>
+
+                <td>{{ t.created_at|date:"Y-m-d H:i" }}</td>
+
+                <td>{{ t.get_purchase_type_display }}</td>
+
+                <td>
+                    {{ t.n1 }}, {{ t.n2 }}, {{ t.n3 }},
+                    {{ t.n4 }}, {{ t.n5 }}, {{ t.n6 }}
+                </td>
+
+                <td>
+                    {% if t.lotto_round.is_drawn %}
+                        <span class="badge badge-secondary">추첨 완료</span>
+                    {% else %}
+                        <span class="badge badge-success">추첨 전</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if not t.lotto_round.is_drawn %}
+                        <span class="text-muted">-</span>
+                    {% else %}
+                        {% if t.rank %}
+                            {{ t.rank }}등
+                        {% else %}
+                            -
+                        {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    {% else %}
+        <p class="text-muted" style="text-align:center;">
+            아직 구매한 로또 티켓이 없습니다.
+        </p>
+    {% endif %}
+
+    <div style="text-align:center;">
+        <a href="{% url 'lottoapp:round_list' %}" class="btn">← 회차 목록으로</a>
+    </div>
+
+</div>
+</body>
+</html>

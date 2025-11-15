@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>구매 완료</title>
+
+    <style>
+        body{
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .info-box p{
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .btn-box{
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn{
+            display: inline-block;
+            padding: 12px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            text-align: center;
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>로또 구매가 완료되었습니다!</h1>
+
+    <div class="info-box">
+        <p><strong>회차:</strong> {{ ticket.lotto_round.round_no }}회</p>
+        <p><strong>구매자:</strong> {{ ticket.user.username }}</p>
+        <p><strong>구매 방식:</strong> {{ ticket.get_purchase_type_display }}</p>
+        <p><strong>번호:</strong>
+            {{ ticket.n1 }}, {{ ticket.n2 }}, {{ ticket.n3 }},
+            {{ ticket.n4 }}, {{ ticket.n5 }}, {{ ticket.n6 }}
+        </p>
+    </div>
+
+    <div class="btn-box">
+        <a href="{% url 'lottoapp:round_list' %}" class="btn">다른 회차 보기</a>
+        <a href="{% url 'lottoapp:my_tickets' %}" class="btn">내 티켓 보기</a>
+    </div>
+
+</div>
+</body>
+</html>

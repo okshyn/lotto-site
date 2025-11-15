@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ round.round_no }}회 로또 구매</title>
+
+    <style>
+        body{
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container{
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sub-title{
+            margin-top: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .error-box{
+            background: #ffe0e0;
+            border: 1px solid #ffb3b3;
+            padding: 10px;
+            border-radius: 6px;
+            color: #b30000;
+            margin-bottom: 20px;
+        }
+
+        .number-inputs{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .number-inputs div{
+            width: calc(33.33% - 10px);
+        }
+
+        input[type=number]{
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn{
+            width: 100%;
+            padding: 12px;
+            margin-top: 30px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .back-link{
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a{
+            color: #333;
+            text-decoration: none;
+        }
+
+        .radio-box{
+            margin-top: 10px;
+        }
+
+        .radio-box label{
+            margin-right: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>{{ round.round_no }}회 로또 구매</h1>
+    <p style="text-align:center; color:#555;">추첨일: {{ round.draw_date }}</p>
+
+    {% if form.errors %}
+        <div class="error-box">
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="sub-title">구매 방식</div>
+        <div class="radio-box">
+            {{ form.purchase_type }}
+        </div>
+
+        <div class="sub-title">수동 번호 입력 (수동 선택 시만 사용)</div>
+
+        <div class="number-inputs">
+            <div>
+                <label>{{ form.n1.label }}</label>
+                {{ form.n1 }}
+            </div>
+            <div>
+                <label>{{ form.n2.label }}</label>
+                {{ form.n2 }}
+            </div>
+            <div>
+                <label>{{ form.n3.label }}</label>
+                {{ form.n3 }}
+            </div>
+            <div>
+                <label>{{ form.n4.label }}</label>
+                {{ form.n4 }}
+            </div>
+            <div>
+                <label>{{ form.n5.label }}</label>
+                {{ form.n5 }}
+            </div>
+            <div>
+                <label>{{ form.n6.label }}</label>
+                {{ form.n6 }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn">구매하기</button>
+    </form>
+
+    <div class="back-link">
+        <a href="{% url 'lottoapp:round_list' %}">← 회차 목록으로</a>
+    </div>
+
+</div>
+</body>
+</html>

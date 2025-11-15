@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>회차별 판매 실적 / 당첨자 통계</title>
+
+    <style>
+        body{
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container{
+            width: 95%;
+            max-width: 1100px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .top-link{
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .btn{
+            display: inline-block;
+            padding: 8px 14px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        table{
+            width: 100%;
+        }
+
+        th, td{
+            padding: 12px;
+            text-align: center;
+        }
+
+        th{
+            background: black;
+            color: white;
+        }
+
+        tr:nth-child(even){
+            background: #f2f2f2;
+        }
+
+        .badge{
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 13px;
+            color: white;
+        }
+
+        .badge-success{
+            background: #28a745;
+        }
+
+        .badge-secondary{
+            background: gray;
+        }
+
+        .text-muted{
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>회차별 판매 실적 / 당첨자 통계</h1>
+
+    <div class="top-link">
+        <a href="{% url 'lottoapp:dashboard' %}" class="btn">← 대시보드로</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>회차</th>
+            <th>추첨일</th>
+            <th>추첨 여부</th>
+            <th>판매 티켓 수</th>
+            <th>총 매출 (원)</th>
+            <th>등수별 당첨자 수</th>
+        </tr>
+
+        {% for item in stats_list %}
+        <tr>
+            <td>{{ item.round.round_no }}회</td>
+            <td>{{ item.round.draw_date }}</td>
+
+            <td>
+                {% if item.round.is_drawn %}
+                    <span class="badge badge-secondary">추첨 완료</span>
+                {% else %}
+                    <span class="badge badge-success">추첨 전</span>
+                {% endif %}
+            </td>
+
+            <td>{{ item.total_tickets }}</td>
+            <td>{{ item.total_sales }}</td>
+
+            <td>
+                {% if item.round.is_drawn %}
+                    1등: {{ item.rank_counts.1|default:"0" }}명 /
+                    2등: {{ item.rank_counts.2|default:"0" }}명 /
+                    3등: {{ item.rank_counts.3|default:"0" }}명 /
+                    4등: {{ item.rank_counts.4|default:"0" }}명 /
+                    5등: {{ item.rank_counts.5|default:"0" }}명
+                {% else %}
+                    <span class="text-muted">추첨 전</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-muted">등록된 회차가 없습니다.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+</body>
+</html>
